@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Authenticity Check | Untangle Feelings</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;700&family=DM+Serif+Display:ital@0;1&display=swap');
+
+  :root {
+    --cream: #FAF7F2;
+    --accent: #D4877A;
+    --charcoal: #3D3835;
+    --midgray: #8A847F;
+    --lightgray: #E8E2DC;
+    --white: #FFFFFF;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background-color: var(--cream);
+    color: var(--charcoal);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    min-height: 100vh;
+    padding: 0 0 80px;
+  }
+
+  .header {
+    background: var(--white);
+    padding: 20px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid rgba(61,56,53,0.08);
+  }
+  .brand {
+    font-family: 'DM Serif Display', serif;
+    font-size: 18px;
+    color: var(--charcoal);
+    letter-spacing: 0.02em;
+  }
+  .brand em { color: var(--accent); font-style: italic; }
+
+  .hero {
+    background: linear-gradient(160deg, #EFE8F5 0%, #F5E8E4 50%, #E8F0E8 100%);
+    padding: 52px 24px 44px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    width: 200px; height: 200px;
+    border-radius: 50%;
+    background: rgba(212,135,122,0.08);
+    top: -50px; right: -50px;
+  }
+  .hero-eyebrow {
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    color: var(--midgray);
+    text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+  .hero-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: 30px;
+    line-height: 1.4;
+    color: var(--charcoal);
+    margin-bottom: 8px;
+  }
+  .hero-title em { color: var(--accent); font-style: italic; }
+  .hero-sub {
+    font-size: 14px;
+    color: var(--midgray);
+    line-height: 1.85;
+    margin-top: 16px;
+    max-width: 320px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .hero-time {
+    display: inline-block;
+    margin-top: 20px;
+    font-size: 11px;
+    color: var(--midgray);
+    border: 1px solid rgba(61,56,53,0.15);
+    padding: 6px 14px;
+    border-radius: 20px;
+    letter-spacing: 0.06em;
+  }
+
+  .quiz-wrap {
+    max-width: 480px;
+    margin: 0 auto;
+    padding: 0 20px;
+  }
+
+  .progress-bar-wrap { padding: 28px 0 8px; }
+  .progress-label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 11px;
+    color: var(--midgray);
+    margin-bottom: 8px;
+  }
+  .progress-track {
+    height: 3px;
+    background: rgba(61,56,53,0.1);
+    border-radius: 2px;
+    overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #E8C4B8, var(--accent));
+    border-radius: 2px;
+    transition: width 0.4s ease;
+  }
+
+  .question-card {
+    background: var(--white);
+    border-radius: 16px;
+    padding: 32px 24px;
+    margin-top: 20px;
+    box-shadow: 0 2px 16px rgba(61,56,53,0.06);
+  }
+  .question-num {
+    font-size: 11px;
+    color: var(--accent);
+    letter-spacing: 0.12em;
+    margin-bottom: 14px;
+    font-weight: 400;
+    text-transform: uppercase;
+  }
+  .question-text {
+    font-family: 'DM Serif Display', serif;
+    font-size: 19px;
+    line-height: 1.65;
+    color: var(--charcoal);
+    margin-bottom: 28px;
+  }
+
+  .options { display: flex; flex-direction: column; gap: 10px; }
+  .option-btn {
+    background: var(--cream);
+    border: 1.5px solid rgba(61,56,53,0.1);
+    border-radius: 10px;
+    padding: 14px 18px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    font-weight: 300;
+    color: var(--charcoal);
+    text-align: left;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    line-height: 1.5;
+  }
+  .option-btn:hover { background: #F0E8E5; border-color: var(--accent); transform: translateX(3px); }
+  .option-btn.selected { background: #F5E8E4; border-color: var(--accent); color: var(--accent); font-weight: 400; }
+
+  .nav-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 24px;
+    gap: 12px;
+  }
+  .btn-back {
+    background: none;
+    border: 1.5px solid rgba(61,56,53,0.15);
+    border-radius: 10px;
+    padding: 12px 20px;
+    font-size: 13px;
+    color: var(--midgray);
+    cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    transition: all 0.2s;
+  }
+  .btn-back:hover { border-color: var(--midgray); color: var(--charcoal); }
+  .btn-next {
+    flex: 1;
+    background: var(--accent);
+    border: none;
+    border-radius: 10px;
+    padding: 14px 20px;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--white);
+    cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    transition: all 0.2s;
+    opacity: 0.4;
+    pointer-events: none;
+  }
+  .btn-next.active { opacity: 1; pointer-events: all; }
+  .btn-next.active:hover { background: #C87060; transform: translateY(-1px); }
+
+  /* RESULT */
+  .result-wrap {
+    max-width: 480px;
+    margin: 0 auto;
+    padding: 0 20px;
+    display: none;
+  }
+  .result-hero { text-align: center; padding: 40px 0 28px; }
+  .result-type-badge {
+    display: inline-block;
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    color: var(--white);
+    background: var(--accent);
+    padding: 5px 14px;
+    border-radius: 20px;
+    margin-bottom: 16px;
+    text-transform: uppercase;
+  }
+  .result-type-name {
+    font-family: 'DM Serif Display', serif;
+    font-size: 28px;
+    color: var(--charcoal);
+    margin-bottom: 10px;
+  }
+  .result-color-circle {
+    width: 80px; height: 80px;
+    border-radius: 50%;
+    margin: 24px auto;
+  }
+  .result-tagline {
+    font-family: 'DM Serif Display', serif;
+    font-style: italic;
+    font-size: 15px;
+    color: var(--midgray);
+    line-height: 1.8;
+  }
+
+  .result-card {
+    background: var(--white);
+    border-radius: 16px;
+    padding: 28px 24px;
+    box-shadow: 0 2px 16px rgba(61,56,53,0.06);
+    margin-bottom: 16px;
+  }
+  .result-card-label {
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    color: var(--midgray);
+    text-transform: uppercase;
+    margin-bottom: 12px;
+  }
+  .result-body {
+    font-size: 14px;
+    line-height: 2;
+    color: var(--charcoal);
+    white-space: pre-line;
+  }
+
+  .result-next-card {
+    background: linear-gradient(135deg, #EFE8F5, #F5E8E4);
+    border-radius: 16px;
+    padding: 28px 24px;
+    text-align: center;
+    margin-bottom: 16px;
+  }
+  .result-next-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: 17px;
+    color: var(--charcoal);
+    margin-bottom: 10px;
+    line-height: 1.6;
+  }
+  .result-next-body {
+    font-size: 13px;
+    color: var(--midgray);
+    line-height: 1.9;
+    margin-bottom: 20px;
+  }
+  .btn-line {
+    display: inline-block;
+    background: #06C755;
+    color: var(--white);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    padding: 14px 32px;
+    border-radius: 10px;
+    text-decoration: none;
+    transition: all 0.2s;
+  }
+  .btn-line:hover { background: #05a847; transform: translateY(-1px); }
+
+  .retry-btn {
+    display: block;
+    text-align: center;
+    font-size: 12px;
+    color: var(--midgray);
+    margin-top: 8px;
+    cursor: pointer;
+    text-decoration: underline;
+    background: none;
+    border: none;
+    font-family: 'DM Sans', sans-serif;
+    width: 100%;
+    padding: 8px;
+  }
+
+  .hidden { display: none !important; }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="brand">Untangle <em>Feelings</em></div>
+</div>
+
+<div id="heroSection" class="hero">
+  <div class="hero-eyebrow">Free Quiz</div>
+  <div class="hero-title">How <em>authentically</em> are you living?</div>
+  <div class="hero-sub">
+    There are no right or wrong answers.<br>
+    Just answer honestly — this is for you.
+  </div>
+  <div class="hero-time">⏱ About 2 minutes · 6 questions</div>
+  <br><br>
+  <button class="btn-next active" onclick="startQuiz()" style="max-width:220px;margin:0 auto;display:block;">
+    Start the quiz
+  </button>
+</div>
+
+<!-- QUIZ -->
+<div id="quizSection" class="quiz-wrap hidden">
+  <div class="progress-bar-wrap">
+    <div class="progress-label">
+      <span id="progressText">Question 1 / 6</span>
+      <span id="progressPct">0%</span>
+    </div>
+    <div class="progress-track">
+      <div class="progress-fill" id="progressFill" style="width:0%"></div>
+    </div>
+  </div>
+
+  <div class="question-card">
+    <div class="question-num" id="questionNum">Q1</div>
+    <div class="question-text" id="questionText"></div>
+    <div class="options" id="optionsWrap"></div>
+  </div>
+
+  <div class="nav-row">
+    <button class="btn-back" id="backBtn" onclick="goBack()">← Back</button>
+    <button class="btn-next" id="nextBtn" onclick="goNext()">Next →</button>
+  </div>
+</div>
+
+<!-- RESULT -->
+<div id="resultSection" class="result-wrap">
+  <div class="result-hero">
+    <div class="result-type-badge" id="resultBadge"></div>
+    <div class="result-type-name" id="resultName"></div>
+    <div class="result-color-circle" id="resultCircle"></div>
+    <div class="result-tagline" id="resultTagline"></div>
+  </div>
+
+  <div class="result-card">
+    <div class="result-card-label">About You</div>
+    <div class="result-body" id="resultBody"></div>
+  </div>
+
+  <div class="result-next-card">
+    <div class="result-next-title">Want to go deeper?</div>
+    <div class="result-next-body">
+      Receive your free Emotion Pattern Quiz on LINE.<br>
+      Discover the deeper pattern behind your feelings.
+    </div>
+    <a href="https://lin.ee/YOUR_LINE_ID" class="btn-line">Receive on LINE</a>
+  </div>
+
+  <button class="retry-btn" onclick="restartQuiz()">Take the quiz again</button>
+</div>
+
+<script>
+  const questions = [
+    'I say "I\'m fine" even when I\'m really not.',
+    'After getting angry at my child, I realize I was just exhausted.',
+    'I put my own feelings aside because "that\'s what a mom does."',
+    'When someone asks me "what do you want?", I freeze up.',
+    'I find it hard to put a name to what I\'m feeling.',
+    'I often go along with what others want, even when I feel differently inside.',
+  ];
+
+  const options = [
+    { label: 'Often', score: 3 },
+    { label: 'Sometimes', score: 2 },
+    { label: 'Rarely', score: 1 },
+    { label: 'Never', score: 0 },
+  ];
+
+  const results = {
+    A: {
+      badge: 'Type A',
+      name: 'The Keeper',
+      color: 'linear-gradient(135deg, #C9C3D8, #B8B0D0)',
+      tagline: '"You\'ve been holding it all in for a long time."',
+      body: `You\'re incredibly good at reading the room and keeping the peace. But somewhere along the way, that became your default — putting everyone else\'s comfort before your own feelings.
+
+That\'s not weakness. It\'s something you learned to survive. And it worked.
+
+What you might need now isn\'t to "speak up more" — it\'s to simply notice that you have feelings worth listening to in the first place.`,
+    },
+    B: {
+      badge: 'Type B',
+      name: 'The Awakening',
+      color: 'linear-gradient(135deg, #E8C4B8, #D4877A)',
+      tagline: '"Your true feelings are right there. You\'re just starting to hear them."',
+      body: `Something has shifted. You\'re noticing the gap between what you say and what you actually feel. The "I\'m fine" that doesn\'t quite ring true anymore.
+
+That awareness is everything. You\'re not stuck — you\'re in motion. The next step isn\'t a big leap, it\'s just finding a safe place to let what\'s real come through.`,
+    },
+    C: {
+      badge: 'Type C',
+      name: 'The Balancer',
+      color: 'linear-gradient(135deg, #C8D5C0, #A8C0A0)',
+      tagline: '"Both versions of you — the open one and the guarded one — belong."',
+      body: `Some days you can say exactly what you feel. Other days you find yourself back in old patterns, wondering where the real you went.
+
+That\'s not failure — that\'s the messy middle of growth. The fact that you\'re oscillating means you\'re changing. The key is in the pattern: what makes it harder to show up as yourself?`,
+    },
+    D: {
+      badge: 'Type D',
+      name: 'The Honest One',
+      color: 'linear-gradient(135deg, #F0E8B0, #E0D080)',
+      tagline: '"Your honesty is a strength. Trust it more."',
+      body: `You tend to know what you feel and you\'re willing to express it. That\'s genuinely rare.
+
+But maybe you sometimes wonder — am I too much? Do I say things that push people away? Or maybe you express yourself but still don\'t feel truly heard.
+
+Your next step isn\'t about speaking more. It\'s about connecting more deeply with what you say.`,
+    },
+  };
+
+  let current = 0;
+  let answers = new Array(questions.length).fill(null);
+
+  function startQuiz() {
+    document.getElementById('heroSection').classList.add('hidden');
+    document.getElementById('quizSection').classList.remove('hidden');
+    renderQuestion();
+  }
+
+  function renderQuestion() {
+    document.getElementById('questionNum').textContent = `Q${current + 1}`;
+    document.getElementById('questionText').textContent = questions[current];
+    document.getElementById('progressText').textContent = `Question ${current + 1} / ${questions.length}`;
+    const pct = Math.round((current / questions.length) * 100);
+    document.getElementById('progressPct').textContent = pct + '%';
+    document.getElementById('progressFill').style.width = pct + '%';
+
+    const wrap = document.getElementById('optionsWrap');
+    wrap.innerHTML = '';
+    options.forEach((opt, i) => {
+      const btn = document.createElement('button');
+      btn.className = 'option-btn' + (answers[current] === i ? ' selected' : '');
+      btn.textContent = opt.label;
+      btn.onclick = () => selectOption(i);
+      wrap.appendChild(btn);
+    });
+
+    const nextBtn = document.getElementById('nextBtn');
+    nextBtn.textContent = current === questions.length - 1 ? 'See my result ✨' : 'Next →';
+    if (answers[current] !== null) nextBtn.classList.add('active');
+    else nextBtn.classList.remove('active');
+
+    document.getElementById('backBtn').style.display = current === 0 ? 'none' : 'block';
+  }
+
+  function selectOption(i) {
+    answers[current] = i;
+    document.querySelectorAll('.option-btn').forEach((btn, idx) => {
+      btn.classList.toggle('selected', idx === i);
+    });
+    const nextBtn = document.getElementById('nextBtn');
+    nextBtn.classList.add('active');
+    nextBtn.textContent = current === questions.length - 1 ? 'See my result ✨' : 'Next →';
+  }
+
+  function goNext() {
+    if (answers[current] === null) return;
+    if (current < questions.length - 1) {
+      current++;
+      renderQuestion();
+    } else {
+      showResult();
+    }
+  }
+
+  function goBack() {
+    if (current > 0) { current--; renderQuestion(); }
+  }
+
+  function showResult() {
+    const total = answers.reduce((sum, a) => sum + (a !== null ? options[a].score : 0), 0);
+    let type;
+    if (total >= 15) type = 'A';
+    else if (total >= 10) type = 'B';
+    else if (total >= 5) type = 'C';
+    else type = 'D';
+
+    const r = results[type];
+    document.getElementById('resultBadge').textContent = r.badge;
+    document.getElementById('resultName').textContent = r.name;
+    document.getElementById('resultCircle').style.background = r.color;
+    document.getElementById('resultTagline').textContent = r.tagline;
+    document.getElementById('resultBody').textContent = r.body;
+
+    document.getElementById('quizSection').classList.add('hidden');
+    const rs = document.getElementById('resultSection');
+    rs.style.display = 'block';
+    document.getElementById('progressFill').style.width = '100%';
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function restartQuiz() {
+    current = 0;
+    answers = new Array(questions.length).fill(null);
+    document.getElementById('resultSection').style.display = 'none';
+    document.getElementById('heroSection').classList.remove('hidden');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+</script>
+</body>
+</html>
